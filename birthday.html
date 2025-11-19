@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #ffe4f0;
+        overflow: hidden;
+    }
+
+    /* Floating Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 80px;
+        animation: floatUp 8s infinite ease-in;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* Slides */
+    .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 450px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        display: none;
+        animation: fadeIn 0.9s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translate(-50%, -60%); }
+        to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        background: #ff4d88;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #ff1a66;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 15px;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" src="char_kadam.mp3" preload="auto" loop></audio>
+
+<!-- Balloons -->
+<img src="balloon.webp" class="balloon" style="left:10%; animation-delay:0s;">
+<img src="balloon.webp" class="balloon" style="left:40%; animation-delay:2s;">
+<img src="balloon.webp" class="balloon" style="left:70%; animation-delay:4s;">
+
+<!-- Slide 1 -->
+<div class="container" id="slide1" style="display:block;">
+    <h2>Happy Birthday My Love ❤</h2>
+    <p>I made something special for you…</p>
+    <button class="btn" onclick="startMusic(); nextSlide('slide1','slide2')">Start →</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="container" id="slide2">
+    <h2>How much do you love me? 😏</h2>
+    <button class="btn" onclick="nextSlide('slide2','slideCake')">More than anything ❤</button>
+    <button class="btn" onclick="nextSlide('slide2','slideCake')">Infinity ♾</button>
+    <button class="btn" onclick="nextSlide('slide2','slideCake')">With my whole heart 💖</button>
+</div>
+
+<!-- Cake Slide -->
+<div class="container" id="slideCake">
+    <h2>Your Birthday Cake 🎂💖</h2>
+    <img src="cake.jpg" alt="Birthday Cake">
+    <p>Make a wish, my love… ✨</p>
+    <button class="btn" onclick="nextSlide('slideCake','slide3')">Next →</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="container" id="slide3">
+    <h2>Pick your birthday gift 😍</h2>
+    <button class="btn" onclick="nextSlide('slide3','slide4')">A Kiss 😘</button>
+    <button class="btn" onclick="nextSlide('slide3','slide4')">A Tight Hug 🤗</button>
+    <button class="btn" onclick="nextSlide('slide3','slide4')">A Cute Surprise 🎁</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="container" id="slide4">
+    <h2>Last Question Baby 💕</h2>
+    <p>Are you ready for your special moment?</p>
+    <button class="btn" onclick="nextSlide('slide4','slide5')">Yes ❤</button>
+</div>
+
+<!-- Final Slide -->
+<div class="container" id="slide5">
+    <h2>Happy Birthday Once Again My Love 🎉❤</h2>
+    <p>You mean the world to me!</p>
+
+    <img src="couplephoto.jpg" alt="Our Photo">
+
+    <h3>I Love You Forever 💖</h3>
+</div>
+
+<script>
+function nextSlide(current, next) {
+    document.getElementById(current).style.display = "none";
+    document.getElementById(next).style.display = "block";
+}
+
+function startMusic() {
+    let music = document.getElementById("bgMusic");
+    music.volume = 1.0;
+
+    music.play().catch(() => {
+        console.log("Music will play after user taps again.");
+    });
+}
+</script>
+
+</body>
+</html>
